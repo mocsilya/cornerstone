@@ -31,7 +31,10 @@
         <script nonce="{{nonce}}" async src="{{cdn 'assets/dist/theme-bundle.font.js' resourceHint='preload' as='script'}}"></script>
 
         {{{stylesheet '/assets/css/theme.css'}}}
-
+		{{#if theme_settings.custom_css}}
+		<link href="{{cdn 'webdav:theme-client.css'}}?v={{moment 'now' 'X'}}" rel="stylesheet">
+		{{/if}}
+		
         {{{head.scripts}}}
 
         {{~inject 'zoomSize' theme_settings.zoom_size}}
@@ -48,30 +51,26 @@
         {{~inject 'carouselActiveDotAriaLabel' (lang 'carousel.active_dot_aria_label')}}
         {{~inject 'carouselContentAnnounceMessage' (lang 'carousel.content_announce_message')}}
         {{~inject 'giftWrappingRemoveMessage' (lang 'cart.gift_wrapping.remove_confirm')}}
+		{{#if page_type '==' 'category'}}
+			<script nonce="{{nonce}}">
+			(function () {
+				const params = new URLSearchParams(window.location.search);
+				if (params.has('_bc_fsnf')) {
+					return;
+				}
+				const pageNum = parseInt(params.get('page') || '1', 10);
+				const perPage = parseInt('{{theme_settings.categorypage_products_per_page}}', 10) || 36;
+				const totalProducts = parseInt('{{category.total_products}}', 10) || 0;
+				const maxProductsBeforePage = (pageNum - 1) * perPage;
+				if (pageNum > 1 && totalProducts <= maxProductsBeforePage) {
+					window.location.replace('{{category.url}}');
+				}
+			})();
+			</script>
+		{{/if}}
 		{{> components/custom/client/client-head}}
     </head>
-    <body class="page-{{page_type}}{{#if page_type '==' 'product'}} page-{{dashcase (lowercase (sanitize product.title))}}{{/if}}{{#if page_type '==' 'page'}}{{#if (lowercase page.title) '==' 'header'}} page-headerinfo{{else}} page-{{dashcase (lowercase (sanitize page.title))}}{{/if}}{{/if}}{{#if page_type '==' 'page_contact_form'}} page-{{dashcase (lowercase (sanitize page.title))}}{{/if}}{{#if page_type '==' 'category'}} page-{{dashcase (lowercase (sanitize category.name))}}{{/if}}{{#if page_type '==' 'brand'}} page-{{dashcase (lowercase (sanitize brand.name))}}{{/if}} currency-{{dashcase (lowercase (sanitize currency_selector.active_currency_code))}}{{#if theme_settings.custom_header_show_bar}} with-bar{{/if}}{{#if theme_settings.custom_header_fixed}} body-fixed{{else}} body-unfixed{{/if}}{{#if customer.id}} user-registered{{#if customer_group_name}} user-{{dashcase (lowercase (sanitize customer_group_name))}}{{/if}}{{else}} user-guest{{/if}}">
-		{{assignVar "b2b-products" "show"}}
-		{{assignVar "b2b-prices" "show"}}
-		{{#if theme_settings.custom_b2b}}
-			{{#if customer.id}}
-				{{#if customer_group_name '==' theme_settings.custom_b2b_pending_group}}
-					{{#if theme_settings.custom_b2b_pending_hide_products}}
-						{{assignVar "b2b-products" "hide"}}
-					{{/if}}
-					{{#if theme_settings.custom_b2b_pending_hide_prices}}
-						{{assignVar "b2b-prices" "hide"}}
-					{{/if}}
-				{{/if}}
-			{{else}}
-				{{#if theme_settings.custom_b2b_guest_hide_products}}
-					{{assignVar "b2b-products" "hide"}}
-				{{/if}}
-				{{#if settings.hide_price_from_guests}}
-					{{assignVar "b2b-prices" "hide"}}
-				{{/if}}
-			{{/if}}
-		{{/if}}
+    <body class="page-{{page_type}}{{#if page_type '==' 'product'}} page-{{dashcase (lowercase (sanitize product.title))}}{{/if}}{{#if page_type '==' 'page'}}{{#if (lowercase page.title) '==' 'header'}} page-headerinfo{{else}} page-{{dashcase (lowercase (sanitize page.title))}}{{/if}}{{/if}}{{#if page_type '==' 'page_contact_form'}} page-{{dashcase (lowercase (sanitize page.title))}}{{/if}}{{#if page_type '==' 'category'}} page-{{dashcase (lowercase (sanitize category.name))}}{{/if}}{{#if page_type '==' 'brand'}} page-{{dashcase (lowercase (sanitize brand.name))}}{{/if}} currency-{{dashcase (lowercase (sanitize currency_selector.active_currency_code))}}{{#if theme_settings.custom_header_show_bar}} with-bar{{/if}}{{#if theme_settings.custom_header_fixed}} body-fixed{{else}} body-unfixed{{/if}}{{#if theme_settings.custom_header_scroll_navpages}} body-scroll-nav{{/if}}{{#if customer.id}} user-registered{{#if customer_group_name}} user-{{dashcase (lowercase (sanitize customer_group_name))}}{{/if}}{{else}} user-guest{{/if}}">
 		{{> components/custom/client/client-body}}
         <svg data-src="{{cdn 'img/icon-sprite.svg'}}" class="icons-svg-sprite"></svg>
 		{{#if page_type '==' 'page_contact_form'}}
@@ -119,7 +118,11 @@
             const scriptElement = document.getElementById('theme-bundle-main');
 
             if (scriptElement) {
-                addEventListener('load', onThemeBundleMain);
+                if (typeof window.stencilBootstrap === 'function') {
+                    onThemeBundleMain();
+                } else {
+                    scriptElement.addEventListener('load', onThemeBundleMain, { once: true });
+                }
             } else {
                 console.error('Could not find script element with id "theme-bundle-main"');
             }
