@@ -77,10 +77,6 @@ h1, h2, h3, h4, h5, h6 {
 	font-weight: 600 !important;
 }
 
-.tab.is-active .tab-title {
-	font-weight: 400;
-}
-
 .faq-heading {
     font-size: 24px;
     text-transform: uppercase;
@@ -1699,10 +1695,6 @@ body:not(.currency-gbp) div[data-content-region="home_below_menu"] + .carousel-l
 	white-space: nowrap;
 }
 
-.productView-wrap {
-	padding-top: 1.5rem;
-}
-
 h1.productView-title {
     text-transform: none !important;
 }
@@ -1837,10 +1829,26 @@ h1.productView-title {
 	color: #fff;
 }
 
+.payment-product .productView-price {
+	justify-content: flex-end;
+}
+
 .payment-product .form-action-buttons,
 .payment-product #imega-widget-anchor,
 .payment-product .imm-widget-anchor {
 	display: none !important;
+}
+
+.payment-product .productView-options .form-action {
+	margin-top: 0;
+}
+
+.payment-product .price-section.rrp-price--withTax {
+	display: none !important;
+}
+
+.payment-product div[data-content-region="product_below_price"] {
+	display: none;
 }
 
 // checkme
@@ -3046,6 +3054,12 @@ div[data-content-region="product_below_content"] {
 
 .page-product .card-figcaption-button.card-wishlist {
 	display: none;
+}
+
+.productView-description-sticky.productView-description .tab-title {
+	@include breakpoint("large") {
+		font-size: 1rem;
+	}
 }
 
 
