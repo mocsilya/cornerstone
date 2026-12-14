@@ -6,11 +6,50 @@
 	{{/if}}
 {{/if}}
 
+{{assignVar "priceMatch" "true"}}
+
+{{#each breadcrumbs}}
+    {{#if name '==' 'Bike Kit'}}
+        {{assignVar "priceMatch" "false"}}
+    {{/if}}
+    {{#if name '==' 'Rider Kit'}}
+        {{assignVar "priceMatch" "false"}}
+    {{/if}}
+{{/each}}
+
+<!--
+{{#if breadcrumbs.[1].name '==' 'Bike Kit'}}
+    <div class="black-friday">
+        <div class="black-friday-message">
+            <span>Use code</span> <strong>BLACKFRI20</strong> <span>at checkout to save 20%</span>
+        </div>
+    </div>
+{{/if}}
+
+{{#if breadcrumbs.[1].name '==' 'Rider Kit'}}
+    <div class="black-friday">
+        <div class="black-friday-message">
+            <span>Use code</span> <strong>BLACKFRI20</strong> <span>at checkout to save 20%</span>
+        </div>
+    </div>
+{{/if}}
+
+{{#contains product.category 'Black Friday'}}
+    <div class="black-friday">
+        <div class="black-friday-message">
+            <strong>BLACK FRIDAY DEAL</strong>
+        </div>
+    </div>
+{{/contains}}
+ -->
+
 <div class="product-icons-container">
 	<div class="product-icons">
+	    {{#if (getVar "priceMatch") '===' 'true'}}
 		<div class="product-icon product-icon-alt">
             <a class="product-icon-text" href="/price-match-request/?url={{settings.secure_base_url}}{{settings.request.absolute_path}}">Price Match Request</a>
 		</div>
+		{{/if}}
 		{{#if (getVar "vStock") '===' 'true'}}
 		<div class="product-icon">
 			<a class="product-icon-text" href="#modalAvailability" data-reveal-id="modalAvailability">Check Availability</a>

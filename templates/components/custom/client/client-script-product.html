@@ -183,7 +183,7 @@
 					if (messageActive) {
 					    messageActive.innerHTML = message;
 					} else {
-					    const target = document.querySelector('.form-field--stock');
+					    const target = document.querySelector('.form-field--stock-options');
 					    const newContent = '<div class="form-field form-field--message"><p>' + message + '</p></div>';
 					    target.insertAdjacentHTML('afterend', newContent);
 					}
@@ -452,10 +452,59 @@
 	    let elements = document.querySelectorAll(".productView-options .form-label");
 	    for (let i = 0; i < elements.length; i++) {
 			elements[i].classList.add("faq-label");
+			elements[i].style.cursor = 'pointer';
+
 	        elements[i].onclick = function (e) {
 				const get_text = elements[i].textContent;
-				const trim_text = get_text.substring(0, get_text.indexOf(":")).trim();
+				const required_text = get_text.toLowerCase().indexOf('(required)');
+				const trim_text = (required_text !== -1 ? get_text.slice(0, required_text) : get_text).trim();
 				const dash_text = trim_text.replace(/\s+/g, '-').toLowerCase();
+				console.log('dashtext: ' + dash_text)
+				
+				// 1. INTERCEPT DELIVERY LABEL
+				if (dash_text === 'delivery') {
+					e.preventDefault();
+					
+					const tabLink = document.querySelector('.tab-title[href="#tab-custom1"]');
+					if (tabLink) {
+						const tabParent = tabLink.parentElement;
+						const tabActive = (tabParent && tabParent.classList.contains('is-active'));
+						if (!tabActive) {
+							tabLink.click();
+						}
+						
+						setTimeout(function() {
+							const targetElement = document.getElementById('tab-custom1');
+							const headerElement = document.querySelector('.header');
+							const headerHeight = headerElement ? headerElement.offsetHeight : 0;
+							
+							if (targetElement) {
+								const yOffset = targetElement.getBoundingClientRect().top + window.scrollY - headerHeight;
+								window.scroll({
+									top: yOffset,
+									behavior: 'smooth'
+								});
+							}
+						}, 100);
+					} else {
+						console.warn('Tab 1 link could not be found.');
+					}
+					return;
+				}
+
+				// 2. EXISTNG ACCORDION LOGIC (Runs for everything else)
+				e.preventDefault();
+
+				// FIX: Force switch back to the Description tab if it isn't active
+				const descTabLink = document.querySelector('.tab-title[href="#tab-description"]');
+				if (descTabLink) {
+					const descTabParent = descTabLink.parentElement;
+					const descTabActive = (descTabParent && descTabParent.classList.contains('is-active'));
+					if (!descTabActive) {
+						descTabLink.click();
+					}
+				}
+
 				let accord_text;
 				if (dash_text == 'tubeless-/-cushcore-set-up') {
 					accord_text = "accord_tubeless-set-up";
@@ -463,31 +512,33 @@
 					accord_text = "accord_" + dash_text;
 				}
 				
-	            console.log(accord_text);
-				
 				const faqId = document.getElementById(accord_text);
 				if (faqId) {
 					faqId.classList.add("accord-active");
 					faqId.querySelector(".accord-body").style.display = 'block';
-					const y = faqId.getBoundingClientRect().top + window.scrollY;
-					if (window.innerWidth < 801) {
-						window.scroll({
-						  top: y - 50,
-						  behavior: 'smooth'
-						});
-					} else {
-						window.scroll({
-						  top: y,
-						  behavior: 'smooth'
-						});
-					}
-					e.preventDefault();
+					
+					// Small delay ensures the Description tab is open before calculating position
+					setTimeout(function() {
+						const y = faqId.getBoundingClientRect().top + window.scrollY;
+						if (window.innerWidth < 801) {
+							window.scroll({
+							  top: y - 50,
+							  behavior: 'smooth'
+							});
+						} else {
+							window.scroll({
+							  top: y,
+							  behavior: 'smooth'
+							});
+						}
+					}, 50);
 				}
 	        }
 	    }
 	};
 </script>
 {{/filter}}
+
 
 {{#contains product.title 'Pre Order'}}
 <script nonce="{{nonce}}">
@@ -526,8 +577,8 @@ document.addEventListener("DOMContentLoaded", () => {
 	let rowHeading;
 	let rowText;
     for (let i = 0; i < tableRow.length; i++) {
-        rowHeading = tableRow[i].innerText;
-		rowText = rowHeading.substring(0, rowHeading.length - 1);
+        rowHeading = tableRow[i].textContent.trim();
+		rowText = rowHeading;
 		console.log('rowText: ' + rowText);
 		if (rowText == 'DISPLAY' || rowText == 'MOTOR CONTROLLER' || rowText == 'DRIVE UNIT' || rowText == 'MOTOR' || rowText == 'BATTERY' || rowText == 'FRAME MATERIAL' || rowText == 'HYDRAULIC BRAKES' || rowText == 'BRAKES' || rowText == 'FORK TRAVEL' || rowText == 'PEDALS' || rowText == 'NUMBER OF GEARS' || rowText == 'SHIFTERS' || rowText == 'REAR DERAILLEUR' || rowText == 'HANDLEBAR' || rowText == 'CHARGER' || rowText == 'DROPPER SEATPOST' || rowText == 'WHEEL SIZE' || rowText == 'WHEELS' || rowText == 'TYRES' || rowText == 'FORK' || rowText == 'REAR SHOCK') {
 			console.log('Found: ' + rowText);
@@ -539,8 +590,8 @@ document.addEventListener("DOMContentLoaded", () => {
 	   for (let j = 0; j < rowClicks.length; j++) {
 	      rowClicks[j].onclick = function(e) {
 			  e.preventDefault();
-			  const rowClickHeading = rowClicks[j].innerText;
-			  const rowClickText = rowClickHeading.substring(0, rowClickHeading.length - 1);
+			  const rowClickHeading = rowClicks[j].textContent.trim();
+			  const rowClickText = rowClickHeading;
 			  console.log('rowClickText: ' + rowClickText);
   			var url;
   			if (rowClickText == 'DISPLAY') {

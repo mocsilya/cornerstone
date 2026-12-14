@@ -46,5 +46,19 @@
 .checkout-step--payment .form-checklist-item:last-child {
     border-bottom: 1px solid #ccc;
 }
-</style>
 
+/* Hide hand delivered by default everywhere so it never pop-flashes on page load. */
+.shipping-cycles-logistics-hand-delivered {
+    display: none !important;
+}
+
+/* Hide all other shipping options if hand delivered found. */
+.hand-delivered-available .form-checklist-item:not(.shipping-cycles-logistics-hand-delivered) {
+    display: none !important;
+}
+
+/* Show hand delivered option if hand delivered found. */
+.hand-delivered-available .shipping-cycles-logistics-hand-delivered {
+    display: block !important;
+}
+</style>

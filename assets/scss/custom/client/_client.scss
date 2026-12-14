@@ -1513,7 +1513,7 @@ body:not(.currency-gbp) div[data-content-region="home_below_menu"] + .carousel-l
 }
 
 .productView-description .customfield-label.compare-label {
-	padding-left: 40px;
+	padding-left: 40px !important;
 	background-image: url('../img/custom/info.png');
 	background-position: left 8px center;
 	background-repeat: no-repeat;
