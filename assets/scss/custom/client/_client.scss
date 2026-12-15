@@ -986,8 +986,15 @@ body:not(.currency-gbp) div[data-content-region="home_below_menu"] + .carousel-l
 	}
 }
 
-.heroCarousel-content.heroCarousel-content--empty,
-.heroCarousel-content {
+.heroCarousel.stretch .heroCarousel-content.heroCarousel-button-only,
+.heroCarousel.contain .heroCarousel-content.heroCarousel-button-only {
+	width: 100%;
+	margin-left: 0;
+	margin-right: 0;
+}
+
+.heroCarousel.stretch:not(.heroCarousel--split) .heroCarousel-button-only,
+.heroCarousel.contain:not(.heroCarousel--split) .heroCarousel-button-only {
 	position: absolute;
 	top: auto;
 	left: 0;
@@ -1005,22 +1012,12 @@ body:not(.currency-gbp) div[data-content-region="home_below_menu"] + .carousel-l
 	}
 }
 
-.heroCarousel-description,
-.heroCarousel-action,
-.heroCarousel-action:hover {
-	padding: 0.25rem .75rem;
-	@include breakpoint("medium") {
-		padding: 0.5rem 1rem;
-		font-size: 1rem;
-	}
-}
-
-.heroCarousel-button {
-	padding: .5rem;
-}
-
-.heroCarousel-action {
-	border-radius: 2rem;
+.heroCarousel--nobg.contain .heroCarousel-action {
+	color: stencilColor("custom-homepage-carousel-button-color");
+	background: stencilColor("custom-homepage-carousel-button-background");
+	font-size: 1rem;
+	padding: .5rem 1rem;
+	border-radius: 3rem;
 }
 
 
@@ -2249,6 +2246,10 @@ h3.card-title-top {
 	
 }
 
+.card .price-section.price-section--withTax.price--withTax span {
+	color: #666;
+}
+
 .card-message {
 	order: 1;
 	padding: 0;
@@ -2863,6 +2864,34 @@ div[data-content-region="product_below_content"] {
 	margin-bottom: 10px;
 }
 */
+
+
+.productView-thumbnails.slick-initialized.disabled li.productView-thumbnail-image {
+	opacity: 0.25;
+}
+
+.productView-thumbnails.slick-initialized.disabled li.productView-thumbnail-image .productView-thumbnail-link {
+	cursor: default;
+}
+
+.videoGallery-list {
+	width: 100%;
+	margin: 0;
+	padding-left: 1.5rem;
+	padding-right: 1.5rem;
+	@include breakpoint("medium") {
+		padding-left: 0;
+		padding-right: 0;
+	}
+}
+
+.videoGallery-item {
+	@include breakpoint("medium") {
+		padding-left: 0;
+		padding-right: 0;
+	}
+}
+
 .product-gallery-message {
 	position: relative;
 }
@@ -3062,6 +3091,13 @@ div[data-content-region="product_below_content"] {
 	}
 }
 
+.productView-price .price-section.price-section--saving span.price {
+	color: #64aa35;
+}
+
+div[data-content-region="product_below_price"] div#banner-region- {
+	display: none;
+}
 
 
 // Custom Tabs
