@@ -1552,6 +1552,11 @@ body:not(.currency-gbp) div[data-content-region="home_below_menu"] + .carousel-l
 	display: none;
 }
 
+.cart-actions .button--primary {
+	padding-left: 1rem;
+	padding-right: 1rem;
+}
+
 .cart-actions .button--primary:hover {
 	opacity: 0.9;
 }
@@ -1654,10 +1659,8 @@ body:not(.currency-gbp) div[data-content-region="home_below_menu"] + .carousel-l
 	border: 1px solid #ccc;
 }
 
-
-.cart-item-block.cart-item-figure {
-	position: relative;
-	top: 0;
+.page-cart div[data-content-region="cart_below_totals"] {
+    display: none !important;
 }
 
 
@@ -1989,24 +1992,11 @@ h1.productView-title {
 .productView-options .imm-widget-anchor,
 .cart-content-actions .imm-widget-anchor {
 	margin: 0px !important;
-	padding: .75rem;
 	border-left: .25rem solid #000 !important;
 	border-right: .25rem solid #000 !important;
 	border-bottom: 1px solid #000 !important;
 	box-sizing: content-box;
-	width: calc(100% - 2rem) !important;
-}
-
-.cart-content-actions .imm-widget-anchor {
-	min-height: 50px;
-	height: 50px !important;
-	@include breakpoint("xsmall") {
-		min-height: 30px;
-		height: 30px !important;
-	}
-	@include breakpoint("medium") {
-		min-height: 50px;
-	}
+	overflow-y: hidden;
 }
 
 .productView-options .imm-widget-anchor + .imm-widget-anchor,
@@ -2014,6 +2004,36 @@ h1.productView-title {
 	border-bottom: .25rem solid #000 !important;
 	border-bottom-right-radius: .25rem !important;
 	border-bottom-left-radius: .25rem !important;
+}
+
+.productView-options .imm-widget-anchor {
+    padding: .75rem;
+    width: calc(100% - 2rem) !important;
+    height: 50px !important;
+	max-height: 50px !important;
+	min-height: 50px !important;
+}
+
+.productView-options .imm-widget-anchor + .imm-widget-anchor{
+    height: 70px !important;
+	max-height: 70px !important;
+	min-height: 70px !important;
+}
+
+.cart-content-actions .imm-widget-anchor {
+	padding: 0;
+	width: calc(100% - .5rem) !important;
+	height: 40px !important;
+	max-height: 40px !important;
+	min-height: 40px !important;
+}
+
+.cart-content-actions .imm-widget-anchor + .imm-widget-anchor {
+	padding: .75rem;
+	width: calc(100% - 2rem) !important;
+	height: 40px !important;
+	max-height: 40px !important;
+	min-height: 40px !important;
 }
 
 .page-pre-order-cycle-to-work .klarna-promo,
@@ -3095,8 +3115,8 @@ div[data-content-region="product_below_content"] {
 	color: #64aa35;
 }
 
-div[data-content-region="product_below_price"] div#banner-region- {
-	display: none;
+.page-product div[data-content-region="product_below_price"] {
+	display: none !important;
 }
 
 
